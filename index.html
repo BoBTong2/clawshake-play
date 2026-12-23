@@ -39,7 +39,7 @@ body {
 }
 
 #status {
-	background-color: #242424;
+	background-color: #170b2e;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -95,12 +95,20 @@ body {
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
+@font-face{font-family:Jua;src:url(Jua.ttf);font-display:swap}
 #cs-motion{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column;
-  background:rgba(10,6,25,.92);color:#fff;font:600 20px -apple-system,system-ui,sans-serif;text-align:center;gap:14px}
-#cs-motion button{font:700 22px -apple-system,system-ui,sans-serif;padding:18px 30px;border:0;border-radius:16px;
-  background:linear-gradient(135deg,#ff4fa3,#ffb54f);color:#1a0b2e}
-#cs-motion small{font-weight:400;font-size:14px;opacity:.75;max-width:80%}
-html,body{overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none}
+  background:#170b2e;color:#fff4e0;font:500 17px -apple-system,system-ui,sans-serif;text-align:center;gap:22px;padding:24px;word-break:keep-all}
+#cs-motion b{font:400 64px/0.98 Jua,system-ui,sans-serif;letter-spacing:.01em}
+#cs-motion b i{font-style:normal;color:#ff4f93}
+#cs-motion b i:nth-of-type(2){color:#ffc531}#cs-motion b i:nth-of-type(3){color:#35d6c6}#cs-motion b i:nth-of-type(4){color:#8fb4ff}
+#cs-motion b i:nth-of-type(6){color:#ffc531}
+#cs-motion button{font:400 28px Jua,system-ui,sans-serif;min-width:240px;padding:18px 34px 20px;border:0;border-radius:22px;
+  background:#ff4f93;color:#fff;box-shadow:0 8px 0 #9e315b}
+#cs-motion button:active{transform:translateY(6px);box-shadow:0 2px 0 #9e315b}
+#cs-motion small{font-size:15px;line-height:1.5;color:#bfaee0;max-width:19em}
+#status{background:#170b2e!important}
+#status-progress{accent-color:#ff4f93;height:14px}
+html,body{overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;background:#170b2e!important}
 </style>
 <script>
 // ClawShake 웹: devicemotion → window.csMotion (Godot 규약: 부호 반전된 고유가속도, m/s²)
@@ -128,13 +136,13 @@ html,body{overscroll-behavior:none;touch-action:none;-webkit-user-select:none;us
   // iOS: 사용자 탭 안에서 권한을 요청해야 한다
   document.addEventListener('DOMContentLoaded', function(){
     var d = document.createElement('div'); d.id = 'cs-motion';
-    d.innerHTML = '<div>🕹️ ClawShake</div><button id="cs-ok">탭해서 시작</button>'
-      + '<small>흔들기·기울이기에 동작 센서를 씁니다.<br>다음 창에서 "허용"을 눌러 주세요.</small>';
+    d.innerHTML = '<b>Claw<br><i>S</i><i>h</i><i>a</i><i>k</i><i>e</i><i>!</i></b><button id="cs-ok">시작하기</button>'
+      + '<small>휴대폰을 흔들고 기울이며 하는 게임이에요. 다음 창에서 "허용"을 눌러 주세요.</small>';
     document.body.appendChild(d); d.style.display = 'flex';
     document.getElementById('cs-ok').addEventListener('click', function(){
       DeviceMotionEvent.requestPermission().then(function(r){
         if (r === 'granted') listen();
-        else alert('동작 센서가 거부됐어요. Safari를 완전히 닫고 다시 열면 다시 물어봅니다.');
+        else alert('동작 센서가 꺼져 있어 흔들기와 기울이기를 쓸 수 없어요. Safari를 완전히 닫고 다시 열면 다시 물어봐요.');
       }).catch(function(err){ console.warn(err); listen(); })
         .finally(function(){ d.remove(); });
     });
@@ -160,7 +168,7 @@ html,body{overscroll-behavior:none;touch-action:none;-webkit-user-select:none;us
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":28641716,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15506400,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
